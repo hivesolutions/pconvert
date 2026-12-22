@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     container: gcc:${{ matrix.gcc-version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Dependencies
         run: |
           apt-get update && apt-get install -y -q wget libpng-dev
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     container: silkeh/clang:${{ matrix.clang-version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Dependencies
         run: |
           apt-get update && apt-get install -y -q wget libpng-dev
@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     container: gcc:${{ matrix.gcc-version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install CMake
         run: |
           apt-get update && apt-get install -y -q wget libssl-dev
@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: 30
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build & Install Dependencies
         run: |
           pip3 install --upgrade "conan>=2,<3" urllib3
@@ -106,7 +106,7 @@ jobs:
     timeout-minutes: 30
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build & Install Dependencies
         run: |
           pip3 install --break-system-packages --upgrade "conan>=2,<3" "urllib3<1.27"
@@ -137,7 +137,7 @@ jobs:
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build & Install Dependencies
         run: apt-get update && apt-get install -y -q libpng-dev
       - name: Python Information
