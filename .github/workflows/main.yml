@@ -16,6 +16,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Use the archived Debian repositories
+        run: |
+          if grep -qs bullseye /etc/apt/sources.list; then sed -i -e "s#security.debian.org/debian-security#archive.debian.org/debian-security#g" -e "s#deb.debian.org#archive.debian.org#g" /etc/apt/sources.list; fi
+
       - name: Install Dependencies
         run: |
           apt-get update && apt-get install -y -q wget libpng-dev
@@ -41,6 +45,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      - name: Use the archived Debian repositories
+        run: |
+          if grep -qs bullseye /etc/apt/sources.list; then sed -i -e "s#security.debian.org/debian-security#archive.debian.org/debian-security#g" -e "s#deb.debian.org#archive.debian.org#g" /etc/apt/sources.list; fi
 
       - name: Install Dependencies
         run: |
@@ -69,6 +77,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      - name: Use the archived Debian repositories
+        run: |
+          if grep -qs bullseye /etc/apt/sources.list; then sed -i -e "s#security.debian.org/debian-security#archive.debian.org/debian-security#g" -e "s#deb.debian.org#archive.debian.org#g" /etc/apt/sources.list; fi
 
       - name: Install CMake
         if: matrix.cmake-type == 'binary'
@@ -165,7 +177,10 @@ jobs:
           3.9,
           "3.10",
           "3.11",
-          "3.12"
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15"
         ]
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
@@ -174,6 +189,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Use the archived Debian repositories
+        run: |
+          if grep -qs bullseye /etc/apt/sources.list; then sed -i -e "s#security.debian.org/debian-security#archive.debian.org/debian-security#g" -e "s#deb.debian.org#archive.debian.org#g" /etc/apt/sources.list; fi
+
       - name: Build & Install Dependencies
         run: apt-get update && apt-get install -y -q libpng-dev
 
@@ -181,5 +200,11 @@ jobs:
         run: python --version
 
       - name: Build & Test Python Extension
-        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "latest"]'), matrix.python-version) }}
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
         run: python setup.py test
+
+      - name: Build & Test Python Extension with pytest
+        if: ${{ contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
+        run: |
+          pip install . pytest
+          pytest --pyargs pconvert_py.test.global
