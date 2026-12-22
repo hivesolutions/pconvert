@@ -11,14 +11,20 @@ jobs:
         python-version: [2.7]
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
+
       - name: Build & Install Dependencies
         run: apt-get update && apt-get install -y -q libpng-dev
+
       - name: Python Information
         run: python --version
+
       - name: Build & Test Python Extension
         run: python setup.py test
+
       - name: Deploy Python Extension
         run: |
           pip install twine wheel
