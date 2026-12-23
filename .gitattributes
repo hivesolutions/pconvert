@@ -1,0 +1,6 @@
+# every text file is stored and checked out with LF line endings
+* text=auto eol=lf
+
+# the native files of Windows keep their CRLF line endings untouched
+*.sln -text
+*.vcproj -text
